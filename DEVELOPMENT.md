@@ -1,0 +1,34 @@
+# Development (sviluppo)
+
+Not yet installable in Home Assistant. First milestone: validate read-only discovery on real hardware. No secrets, IDs, logs or credentials should be committed.
+
+Confirmed on EU G400, firmware 4.5.20_0030: login, discovery, LED resource 14.21.85 read/write/restore. Always-off schedule tested 00:00–23:59; last-minute behaviour and interaction with Apple Home not independently established.
+
+## Test
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements-dev.txt
+python -m unittest discover -s tests
+python tools/discover.py
+```
+
+Discovery is one-shot: login, device list, batch resources, batch traits (no subscription requested), firmware query. No writes or firmware downloads. Only share the sanitized output.
+
+## Agreed scope
+
+- LED modes automatic / allowed / suppressed; offsets, daily astronomical schedule with local timezone; verify each write.
+- Hourly batched reads; firmware query every 12 hours. No independent entity polling. Reuse session; backoff on failures; no repeated writes. Keep mode persistent across HA restarts. Do not silently override manual edits.
+- RSSI and reboot count only if supported. Firmware availability read-only. Manual refresh and sync. Restart button only once G400 command is independently verified (no speculative reset commands).
+- Optional controls only if verified useful; no outside volume, no reboot reason. No HomeKit / ONVIF changes, event polling, push, privacy, reset, firmware installation.
+- EU only until other regions are tested.
+- Icon in custom_components/aqara_g400_control/brand/ (original schematic, PNG 256/512).
+
+## Protocol references
+
+- https://github.com/absent42/Aqara-LANLink (G400 model catalogue, cloud client, packed period format)
+- https://github.com/absent42/Aqara-Firmware-Query (firmware query)
+- https://github.com/sdavides/AqaraPOST-Homeassistant (G3 reboot candidate, NOT verified for G400)
+
+Private APIs can change or fail; no published rate limit. Do not use for critical security functions.
