@@ -32,3 +32,7 @@ Discovery is one-shot: login, device list, batch resources, batch traits (no sub
 - https://github.com/sdavides/AqaraPOST-Homeassistant (G3 reboot candidate, NOT verified for G400)
 
 Private APIs can change or fail; no published rate limit. Do not use for critical security functions.
+
+## Hardware discovery results
+
+On European G400 firmware 4.5.20_0030, the LED resource read/write/restore is confirmed. RSSI (-45 dBm) and reported reboot count (6) return values through the trait read endpoint. The direct resource IDs returned by the trait metadata are 8.0.2026 and 8.0.2002, respectively; test these in the same batch as the LED before switching to a single hourly request. RTSP enabled returns 1; camera active, firmware trait and hardware trait return null. OTA query returns an empty list (no offered update). Volume, night vision, DND and tamper settings are readable but outside the first release. Remote reboot is unverified and must not be sent speculatively.
