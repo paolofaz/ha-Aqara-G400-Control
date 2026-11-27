@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-beta.3
+
+- Rename Existing schedule to Manual from Aqara app; persist selection and avoid any write when selected.
+- Decode last reboot reason according to Aqara's official data model; keep raw code as attribute.
+- Add installed firmware version and firmware update availability sensors; preserve last known installed version and expose sanitized OTA check errors.
+- Document beta.2 hardware confirmation, credential storage, shared-account caveat and possible cloud limits.
+- Maintain EU-only scope and verified LED writes; no polling interval change.
+
 ## 0.1.0-beta.2
 
 - Fix RSSI sensor import on Home Assistant 2026.11.3: use the native SIGNAL_STRENGTH_DECIBELS_MILLIWATT constant.

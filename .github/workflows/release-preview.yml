@@ -34,8 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v0.1.0-beta.2 >/dev/null 2>&1; then
+          if gh release view v0.1.0-beta.3 >/dev/null 2>&1; then
             echo "Preview release already exists"
           else
-            gh release create v0.1.0-beta.2 --target "$GITHUB_SHA" --prerelease --title "0.1.0-beta.2 — HA compatibility fix" --notes "Fix RSSI import on Home Assistant 2026.11.3. No configuration changes required."
+            gh release create v0.1.0-beta.3 --target "$GITHUB_SHA" --prerelease --title "0.1.0-beta.3 — firmware and diagnostics" --notes "Manual Aqara mode, decoded reboot reasons and improved firmware diagnostics. No reconfiguration required."
           fi

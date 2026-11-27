@@ -47,7 +47,7 @@
           "auto": "Automatic",
           "on": "Always allowed",
           "off": "Always suppressed",
-          "custom": "Existing schedule"
+          "custom": "Manual from Aqara app"
         }
       }
     },
@@ -59,7 +59,23 @@
         "name": "Reboot count"
       },
       "reboot_reason": {
-        "name": "Last reboot reason (raw)"
+        "name": "Last reboot reason",
+        "state": {
+          "unspecified": "Unknown",
+          "power_on": "Power-on reboot",
+          "brown_out": "Low supply voltage",
+          "software_watchdog": "Software watchdog",
+          "hardware_watchdog": "Hardware watchdog",
+          "firmware_updated": "Firmware update completed",
+          "software_reset": "Software reboot",
+          "application_exit": "Application exit",
+          "debug_log": "Debug logging enabled",
+          "remote_rpc": "Remote reboot command",
+          "button_long_press": "Physical button long press",
+          "memory_exhaustion": "Memory exhausted",
+          "camera_hang": "Camera process unresponsive",
+          "unrecognized": "Unrecognized code"
+        }
       },
       "led_start": {
         "name": "LED suppression starts"
@@ -83,6 +99,9 @@
       },
       "ringtone": {
         "name": "Outdoor ringtone"
+      },
+      "firmware_version": {
+        "name": "Installed firmware version"
       }
     },
     "binary_sensor": {
@@ -94,6 +113,9 @@
       },
       "rtsp": {
         "name": "RTSP enabled"
+      },
+      "firmware_available": {
+        "name": "Firmware update available"
       }
     },
     "update": {

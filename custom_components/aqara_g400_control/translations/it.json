@@ -47,7 +47,7 @@
           "auto": "Automatico",
           "on": "Accensione consentita",
           "off": "Sempre spento",
-          "custom": "Programmazione esistente"
+          "custom": "Manuale da app Aqara"
         }
       }
     },
@@ -59,7 +59,23 @@
         "name": "Numero riavvii"
       },
       "reboot_reason": {
-        "name": "Motivo ultimo riavvio (valore grezzo)"
+        "name": "Motivo ultimo riavvio",
+        "state": {
+          "unspecified": "Sconosciuto",
+          "power_on": "Accensione alimentazione",
+          "brown_out": "Tensione insufficiente",
+          "software_watchdog": "Watchdog software",
+          "hardware_watchdog": "Watchdog hardware",
+          "firmware_updated": "Aggiornamento firmware completato",
+          "software_reset": "Riavvio software",
+          "application_exit": "Uscita applicazione",
+          "debug_log": "Attivazione log di debug",
+          "remote_rpc": "Comando di riavvio remoto",
+          "button_long_press": "Pressione prolungata pulsante",
+          "memory_exhaustion": "Memoria esaurita",
+          "camera_hang": "Blocco processo videocamera",
+          "unrecognized": "Codice non riconosciuto"
+        }
       },
       "led_start": {
         "name": "Inizio spegnimento LED"
@@ -83,6 +99,9 @@
       },
       "ringtone": {
         "name": "Suoneria esterna"
+      },
+      "firmware_version": {
+        "name": "Versione firmware installata"
       }
     },
     "binary_sensor": {
@@ -94,6 +113,9 @@
       },
       "rtsp": {
         "name": "RTSP abilitato"
+      },
+      "firmware_available": {
+        "name": "Aggiornamento firmware disponibile"
       }
     },
     "update": {

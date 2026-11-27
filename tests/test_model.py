@@ -35,3 +35,23 @@ class ModelTest(unittest.TestCase):
             "firmwareVersion": "other",
             "upgradeFirmware": {"firmwareVersion": "new"},
         }]))
+
+
+class ReviewTests(unittest.TestCase):
+    def test_explicit_manual_mode(self):
+        self.assertEqual(led_mode(2878, False, True), "custom")
+        self.assertEqual(led_mode(5162641, False, True), "custom")
+
+    def test_reboot_reasons(self):
+        from custom_components.aqara_g400_control.model import reboot_reason
+        for raw, expected in (("1", "power_on"), ("0x12", "camera_hang"),
+                              ("16", "button_long_press"), ("255", "unrecognized"),
+                              (None, None)):
+            self.assertEqual(reboot_reason(raw), expected)
+
+    def test_firmware_availability(self):
+        from custom_components.aqara_g400_control.model import firmware_available
+        self.assertFalse(firmware_available("4.5.20_0030", "4.5.20_0030"))
+        self.assertTrue(firmware_available("4.5.20_0030", "4.5.21_0001"))
+        self.assertIsNone(firmware_available("4.5.20_0030", None))
+        self.assertIsNone(firmware_available(None, "4.5.21_0001"))
