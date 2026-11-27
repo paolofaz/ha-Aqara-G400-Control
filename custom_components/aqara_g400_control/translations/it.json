@@ -1,0 +1,113 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aqara G400 (Europa)",
+        "description": "Usa il tuo account Aqara Home. HomeKit resta invariato.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
+      },
+      "device": {
+        "title": "Scegli G400",
+        "data": {
+          "did": "Videocitofono"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Autenticazione non riuscita",
+      "cannot_connect": "Impossibile connettersi ad Aqara",
+      "no_devices": "Nessun G400 trovato",
+      "device_missing": "G400 configurato non presente nell'account"
+    },
+    "abort": {
+      "already_configured": "Già configurato",
+      "reauth_successful": "Autenticazione aggiornata"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Programmazione astronomica",
+        "description": "Gli offset negativi anticipano l'evento.",
+        "data": {
+          "sunrise_offset": "Offset alba (minuti)",
+          "sunset_offset": "Offset tramonto (minuti)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "led_mode": {
+        "name": "Modalità LED",
+        "state": {
+          "auto": "Automatico",
+          "on": "Accensione consentita",
+          "off": "Sempre spento",
+          "custom": "Programmazione esistente"
+        }
+      }
+    },
+    "sensor": {
+      "rssi": {
+        "name": "Segnale Wi-Fi"
+      },
+      "reboot_count": {
+        "name": "Numero riavvii"
+      },
+      "reboot_reason": {
+        "name": "Motivo ultimo riavvio (valore grezzo)"
+      },
+      "led_start": {
+        "name": "Inizio spegnimento LED"
+      },
+      "led_end": {
+        "name": "Fine spegnimento LED"
+      },
+      "last_sync": {
+        "name": "Ultima sincronizzazione LED"
+      },
+      "infrared": {
+        "name": "Visione notturna",
+        "state": {
+          "off": "Spenta",
+          "on": "Accesa",
+          "auto": "Automatica"
+        }
+      },
+      "rings": {
+        "name": "Numero squilli"
+      },
+      "ringtone": {
+        "name": "Suoneria esterna"
+      }
+    },
+    "binary_sensor": {
+      "dnd": {
+        "name": "Programmazione non disturbare abilitata"
+      },
+      "tamper": {
+        "name": "Allarme antimanomissione abilitato"
+      },
+      "rtsp": {
+        "name": "RTSP abilitato"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
+    },
+    "button": {
+      "sync_led": {
+        "name": "Sincronizza orari LED"
+      },
+      "check_firmware": {
+        "name": "Controlla aggiornamenti firmware"
+      }
+    }
+  }
+}
