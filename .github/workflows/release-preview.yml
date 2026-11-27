@@ -1,8 +1,8 @@
-name: Validate and publish first preview
+name: Validate and publish preview
 
 on:
   push:
-    branches: [sviluppo]
+    branches: [main]
     paths:
       - ".github/workflows/release-preview.yml"
 
@@ -20,6 +20,9 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m unittest discover -s tests
       - run: python -m compileall -q custom_components tools tests
+      - name: Check platform imports in Home Assistant 2026.11.3
+        run: |
+          docker run --rm --entrypoint python -v "$GITHUB_WORKSPACE:/repo:ro" ghcr.io/home-assistant/home-assistant:2026.11.3 /repo/tools/check_ha_imports.py
   release:
     needs: test
     runs-on: ubuntu-latest
@@ -27,12 +30,12 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish the tested commit as a prerelease
+      - name: Publish tested prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v0.1.0-beta.1 >/dev/null 2>&1; then
+          if gh release view v0.1.0-beta.2 >/dev/null 2>&1; then
             echo "Preview release already exists"
           else
-            gh release create v0.1.0-beta.1 --target "$GITHUB_SHA" --prerelease --title "0.1.0-beta.1 — first preview" --notes-file CHANGELOG.md
+            gh release create v0.1.0-beta.2 --target "$GITHUB_SHA" --prerelease --title "0.1.0-beta.2 — HA compatibility fix" --notes "Fix RSSI import on Home Assistant 2026.11.3. No configuration changes required."
           fi

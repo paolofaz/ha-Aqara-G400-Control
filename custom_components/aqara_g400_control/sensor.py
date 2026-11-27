@@ -1,6 +1,6 @@
 """Read-only diagnostic entities."""
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import EntityCategory, UnitOfSignalStrength
+from homeassistant.const import EntityCategory, SIGNAL_STRENGTH_DECIBELS_MILLIWATT
 from homeassistant.util import dt as dt_util
 from .api import Period
 from .entity import G400Entity
@@ -33,7 +33,7 @@ class Value(G400Entity, SensorEntity):
 
 class RSSI(Value):
     _attr_device_class = SensorDeviceClass.SIGNAL_STRENGTH
-    _attr_native_unit_of_measurement = UnitOfSignalStrength.DECIBELS_MILLIWATT
+    _attr_native_unit_of_measurement = SIGNAL_STRENGTH_DECIBELS_MILLIWATT
     _attr_state_class = SensorStateClass.MEASUREMENT
 
     def __init__(self, coordinator):

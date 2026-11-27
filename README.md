@@ -2,11 +2,11 @@
 
 Experimental Home Assistant custom integration for the Aqara G400 wired video doorbell, using the unofficial European Aqara cloud API. Native Apple Home / HomeKit Secure Video and ONVIF remain unchanged. No additional hub, push subscriptions or doorbell-event polling.
 
-**Version 0.1.0-beta.1 — development preview.** API read/write and restoration of the LED schedule were verified on a European G400 running 4.5.20_0030; the Home Assistant integration still requires installation testing. Do not rely on this integration for security-critical operation.
+**Version 0.1.0-beta.2 — development preview.** API read/write and restoration of the LED schedule were verified on a European G400 running 4.5.20_0030; the Home Assistant integration still requires installation testing. Do not rely on this integration for security-critical operation.
 
 ## Installation
 
-Home Assistant 2026.3 or newer. For a prerelease, enable beta versions if using HACS. Add this repository as a custom Integration repository in HACS, then select the prerelease if available. Alternatively copy the complete `custom_components/aqara_g400_control` directory from the `sviluppo` branch to `<HA config>/custom_components/`, restart Home Assistant, then add **Aqara G400 Control** under Settings → Devices & services.
+Home Assistant 2026.3 or newer. For a prerelease, enable beta versions if using HACS. Add this repository as a custom Integration repository in HACS, then select the prerelease if available. Alternatively copy the complete `custom_components/aqara_g400_control` directory from the `main` branch to `<HA config>/custom_components/`, restart Home Assistant, then add **Aqara G400 Control** under Settings → Devices & services.
 
 Use the email and password of your European Aqara Home account. Passwords are stored in Home Assistant's config-entry storage, not in this repository; protect your HA backups and configuration. No token, password or device identifier is included in diagnostic downloads.
 
