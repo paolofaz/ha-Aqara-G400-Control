@@ -1,4 +1,4 @@
-name: Validate and publish preview
+name: Validate and publish 1.0.0
 
 on:
   push:
@@ -30,12 +30,12 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish tested prerelease
+      - name: Publish tested stable release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v0.1.0-beta.3 >/dev/null 2>&1; then
-            echo "Preview release already exists"
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo "Stable release already exists"
           else
-            gh release create v0.1.0-beta.3 --target "$GITHUB_SHA" --prerelease --title "0.1.0-beta.3 — firmware and diagnostics" --notes "Manual Aqara mode, decoded reboot reasons and improved firmware diagnostics. No reconfiguration required."
+            gh release create v1.0.0 --target "$GITHUB_SHA" --latest --title "1.0.0 — first stable release" --notes "First stable release of Aqara G400 Control, promoting the tested beta.3 implementation. LED scheduling, Wi-Fi and reboot diagnostics, firmware monitoring, Italian/English translations and HACS support. No reconfiguration required. See README and CHANGELOG for verified hardware and limitations."
           fi

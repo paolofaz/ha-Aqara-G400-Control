@@ -1,14 +1,26 @@
 # Aqara G400 Control
 
-Experimental Home Assistant integration for the Aqara G400 wired video doorbell, using the unofficial European Aqara cloud API. Native Apple Home / HomeKit Secure Video and ONVIF remain unchanged. No additional hub, push subscriptions or doorbell-event polling.
+Home Assistant custom integration for the Aqara G400 wired video doorbell, using the unofficial European Aqara cloud API. Native Apple Home / HomeKit Secure Video and ONVIF remain unchanged. No additional hub, push subscriptions or doorbell-event polling.
 
-**Version 0.1.0-beta.3.** LED read/write/restore, Home Assistant installation, manual LED modes and astronomical synchronization were verified on a European G400 running firmware 4.5.20_0030 and Home Assistant 2026.11.3 (beta.2). The changes in beta.3 require real-device confirmation. Do not rely on this integration for security-critical operation.
+**Version 1.0.0 — first stable release.** Tested on a European Aqara G400 running firmware `4.5.20_0030` and Home Assistant `2026.11.3`. The LED changes were physically confirmed, and astronomical schedule, firmware version, no-update state, RSSI, reboot count and translated reboot reason were verified in Home Assistant. This release promotes the tested beta.3 code without functional changes. Do not rely on this integration for security-critical operation.
 
 ## Installation
 
-Home Assistant 2026.3 or newer. Add this repository as a custom Integration repository in HACS, enable beta versions if needed, select the latest prerelease, install and restart Home Assistant. Add **Aqara G400 Control** in Settings → Devices & services.
+Requires Home Assistant 2026.3 or newer (tested on 2026.11.3), a European Aqara Home account and a G400 already configured in Aqara Home.
+
+1. In HACS, open the three-dot menu → Custom repositories.
+2. Add `https://github.com/paolofaz/ha-Aqara-G400-Control` as an **Integration**.
+3. Find **Aqara G400 Control**, download the latest stable version and restart Home Assistant.
+4. Open Settings → Devices & services → Add integration → **Aqara G400 Control**.
+5. Sign in, then select **Automatic** if you want sunset/sunrise control. No settings are written during initial setup.
+
+Existing beta users can update through HACS without recreating the integration. No YAML or manual file copying is required.
 
 Use the email and password of your European Aqara Home account. Home Assistant stores config-entry credentials in its configuration storage; they are not encrypted by this integration. Protect access to the config directory and backups. If your device is accessible through a separate Aqara account with a shared home, prefer that account after verifying that it can read and write the LED setting. Shared-account permissions have not yet been tested. The private login returns a session token, but no verified refresh-token workflow is known. The session is reused while the integration is running; credentials are required for initial login and reauthentication. Do not share diagnostic logs containing credentials; diagnostic exports are allowlisted.
+
+## Why this integration?
+
+The G400 indicator can remain red continuously when native Apple Home / HomeKit Secure Video is in use. This integration programs the camera's own LED suppression window from Home Assistant's sunrise and sunset times so the indicator can be suppressed during daylight and allowed at night. It does not proxy the video, replace Apple Home or change the pairing. Doorbell press events can remain in Apple Home and video in ONVIF/RTSP.
 
 ## Entities
 
@@ -46,7 +58,7 @@ Reboot reason follows the official [Aqara Data Model Tags, General Diagnostics /
 
 ## Cloud traffic
 
-One batched read every 60 minutes for LED, RSSI, reboot count and optional settings. Two firmware-related reads every 12 hours (device metadata and update offer). Reboot reason is checked at startup and when reboot count changes; an unsuccessful optional query is retried no more often than hourly. Authentication is reused within the session. A changed LED schedule is written and verified by readback, not rewritten if already identical. Primary read failures cause progressive backoff.
+One batched read every 60 minutes for LED, RSSI, reboot count and optional settings. Two firmware-related reads every 12 hours (device metadata and update offer): approximately 28 scheduled reads per day, excluding startup, authentication, occasional reboot-reason queries, manual requests, writes and verification. Reboot reason is checked at startup and when reboot count changes; an unsuccessful optional query is retried no more often than hourly. Authentication is reused within the session. A changed LED schedule is written and verified by readback, not rewritten if already identical. Primary read failures cause progressive backoff.
 
 ## Known limitations
 

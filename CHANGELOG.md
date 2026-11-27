@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.0 — 2026-11-27
+
+First stable release, promoting the verified beta.3 implementation without functional changes.
+
+- Native G400 LED control, automatic sunrise/sunset schedule with offsets and manual modes.
+- Hourly batched diagnostics: Wi-Fi RSSI, reboot count and optional settings.
+- Human-readable reboot reason, installed firmware version and read-only update availability.
+- Italian and English translations, custom brand icons, HACS installation and upgrade path.
+- Verified in Home Assistant 2026.11.3 on EU G400 firmware 4.5.20_0030. Remaining hardware edge cases and unofficial API limitations are documented in the README.
+
+
 ## 0.1.0-beta.3
 
 - Rename Existing schedule to Manual from Aqara app; persist selection and avoid any write when selected.

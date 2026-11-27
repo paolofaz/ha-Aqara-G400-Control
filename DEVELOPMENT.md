@@ -44,3 +44,7 @@ Direct batch read confirmed: LED 5162641, RSSI -45 dBm, reboot count 6. Added HA
 ## Beta.3 review
 
 Beta.2 installation and LED modes confirmed in HA 2026.11.3; astronomical values 07:37–16:48 were displayed and manual LED changes physically verified. Reboot reason returned code 1, now decoded according to official Aqara model specification (0x8149). Firmware update entity unavailable on live HA; root cause not yet confirmed. Beta.3 separates installed version and availability, retains known metadata and exposes check errors. Initial 10 reachable commits reviewed for common credential and private-device identifier patterns across all distinct text versions, with no matches; public mobile signing parameters are not user credentials. Other regions, shared-account permissions, physical schedule persistence, full-day edge cases and remote reboot remain untested.
+
+## Stable 1.0.0 — 2026-11-27
+
+Beta.3 hardware screenshot confirms Automatic mode, programmed sunrise/sunset, last LED sync, firmware 4.5.20_0030, no offered update, reboot reason code 1 translated as power-on, reboot count 6, RSSI -45 dBm and optional diagnostics disabled. Promote the same implementation to 1.0.0 with release metadata and documentation only. Physical transition at programmed times, persistence through power loss and internet outage, last minute of full-day suppression and a positive OTA offer remain unverified. No remote reboot or speculative writes.
