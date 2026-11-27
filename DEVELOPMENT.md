@@ -36,3 +36,7 @@ Private APIs can change or fail; no published rate limit. Do not use for critica
 ## Hardware discovery results
 
 On European G400 firmware 4.5.20_0030, the LED resource read/write/restore is confirmed. RSSI (-45 dBm) and reported reboot count (6) return values through the trait read endpoint. The direct resource IDs returned by the trait metadata are 8.0.2026 and 8.0.2002, respectively; test these in the same batch as the LED before switching to a single hourly request. RTSP enabled returns 1; camera active, firmware trait and hardware trait return null. OTA query returns an empty list (no offered update). Volume, night vision, DND and tamper settings are readable but outside the first release. Remote reboot is unverified and must not be sent speculatively.
+
+## Preview 0.1.0-beta.1
+
+Direct batch read confirmed: LED 5162641, RSSI -45 dBm, reboot count 6. Added HA config flow, coordinator, read-only firmware entity, explicit automatic mode, optional read-only settings, experimental raw reboot reason and translations. HA runtime tests remain pending; release is a prerelease, not a production-ready version. No remote reboot or non-LED writes until independently validated.

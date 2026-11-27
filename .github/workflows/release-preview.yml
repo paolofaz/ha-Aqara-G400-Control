@@ -1,0 +1,38 @@
+name: Validate and publish first preview
+
+on:
+  push:
+    branches: [sviluppo]
+    paths:
+      - ".github/workflows/release-preview.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m unittest discover -s tests
+      - run: python -m compileall -q custom_components tools tests
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the tested commit as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.1.0-beta.1 >/dev/null 2>&1; then
+            echo "Preview release already exists"
+          else
+            gh release create v0.1.0-beta.1 --target "$GITHUB_SHA" --prerelease --title "0.1.0-beta.1 — first preview" --notes-file CHANGELOG.md
+          fi
