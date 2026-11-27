@@ -1,0 +1,14 @@
+{
+  "domain": "aqara_g400_control",
+  "name": "Aqara G400 Control",
+  "version": "0.1.0",
+  "config_flow": true,
+  "documentation": "https://github.com/paolofaz/ha-Aqara-G400-Control",
+  "issue_tracker": "https://github.com/paolofaz/ha-Aqara-G400-Control/issues",
+  "codeowners": [
+    "@paolofaz"
+  ],
+  "iot_class": "cloud_polling",
+  "integration_type": "device",
+  "requirements": []
+}
