@@ -56,12 +56,41 @@ def manual_value(current, mode):
     raise ValueError("Invalid manual mode")
 
 
-def led_mode(value, automatic):
+def led_mode(value, automatic, manual_app=False):
     if value is None:
         return None
     if automatic:
         return "auto"
+    if manual_app:
+        return "custom"
     p = Period.decode(value)
     if not p.enabled:
         return "on"
     return "off" if (p.start, p.end) == (0, 1439) else "custom"
+
+# Aqara Data Model Tags, General Diagnostics / RebootReasonEnum8 (0x8149).
+# Values are decimal representations of the documented hex codes.
+REBOOT_REASONS = {
+    0: "unspecified", 1: "power_on", 2: "brown_out",
+    3: "software_watchdog", 4: "hardware_watchdog", 5: "firmware_updated",
+    6: "software_reset", 7: "application_exit", 8: "debug_log",
+    9: "remote_rpc", 16: "button_long_press", 17: "memory_exhaustion",
+    18: "camera_hang",
+}
+
+
+def reboot_reason(value):
+    if value is None:
+        return None
+    try:
+        code = int(value, 16) if isinstance(value, str) and value.lower().startswith("0x") else int(value)
+    except (TypeError, ValueError):
+        return "unrecognized"
+    return REBOOT_REASONS.get(code, "unrecognized")
+
+
+def firmware_available(installed, latest):
+    """Unknown on unsuccessful checks; a confirmed offer differs from installed."""
+    if not installed or not latest:
+        return None
+    return latest != installed

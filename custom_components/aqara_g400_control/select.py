@@ -22,7 +22,7 @@ class LEDMode(G400Entity, SelectEntity):
     @property
     def current_option(self):
         data = self.coordinator.data
-        return led_mode(data.get("led"), data["auto"])
+        return led_mode(data.get("led"), data["auto"], data.get("manual_app", False))
 
     async def async_select_option(self, option):
         await self.coordinator.async_set_mode(option)

@@ -4,6 +4,7 @@ from homeassistant.const import EntityCategory, SIGNAL_STRENGTH_DECIBELS_MILLIWA
 from homeassistant.util import dt as dt_util
 from .api import Period
 from .entity import G400Entity
+from .model import REBOOT_REASONS, reboot_reason
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
@@ -11,7 +12,7 @@ async def async_setup_entry(hass, entry, async_add_entities):
     async_add_entities([
         RSSI(c), Value(c, "reboot_count", "mdi:restart"),
         LEDTime(c, "led_start", True), LEDTime(c, "led_end", False),
-        LastSync(c), Value(c, "reboot_reason", "mdi:information-outline", False),
+        LastSync(c), RebootReason(c), FirmwareVersion(c),
         OptionalValue(c, "infrared"), OptionalValue(c, "rings"),
         OptionalValue(c, "ringtone"),
     ])
@@ -95,3 +96,28 @@ class OptionalValue(G400Entity, SensorEntity):
             except (TypeError, ValueError):
                 return None
         return None
+
+
+class RebootReason(G400Entity, SensorEntity):
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = [*REBOOT_REASONS.values(), "unrecognized"]
+    _attr_entity_registry_enabled_default = False
+    _attr_icon = "mdi:information-outline"
+
+    def __init__(self, coordinator):
+        super().__init__(coordinator, "reboot_reason")
+
+    @property
+    def native_value(self):
+        return reboot_reason(self.coordinator.data.get("reboot_reason"))
+
+    @property
+    def extra_state_attributes(self):
+        return {"raw_code": self.coordinator.data.get("reboot_reason")}
+
+
+class FirmwareVersion(Value):
+    def __init__(self, coordinator):
+        super().__init__(coordinator, "firmware_version", "mdi:chip")
+        self.key = "installed"

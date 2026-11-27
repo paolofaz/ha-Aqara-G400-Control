@@ -44,7 +44,9 @@ class G400ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         errors["base"] = "device_missing"
                     else:
                         return self.async_update_reload_and_abort(
-                            self.reauth_entry, data_updates=self.account)
+                            self.reauth_entry, data_updates={**self.account,
+                                "firmware": self.devices[self.reauth_entry.data["did"]].get("firmwareVersion")
+                                or self.reauth_entry.data.get("firmware")})
                 elif not devices:
                     errors["base"] = "no_devices"
                 elif len(devices) == 1:

@@ -33,9 +33,11 @@ class G400Coordinator(DataUpdateCoordinator):
         self.operation = asyncio.Lock()
         self.store = Store(hass, 1, f"{DOMAIN}.{entry.entry_id}")
         self.state = {"auto": False, "expected": None, "pending": None,
-                      "last_sync": None, "sync_key": None}
+                      "last_sync": None, "sync_key": None, "manual_app": False,
+                      "installed_firmware": None}
         self._firmware_due = 0.0
-        self._firmware = {"installed": entry.data.get("firmware"), "latest": None}
+        self._firmware = {"installed": entry.data.get("firmware"), "latest": None,
+                          "firmware_error": None, "firmware_checked": None}
         self._failures = 0
         self._reason_count = None
         self._reason = None
@@ -45,6 +47,8 @@ class G400Coordinator(DataUpdateCoordinator):
         stored = await self.store.async_load()
         if isinstance(stored, dict):
             self.state.update({k: stored[k] for k in self.state if k in stored})
+        if self.state["installed_firmware"]:
+            self._firmware["installed"] = self.state["installed_firmware"]
 
     async def _login(self):
         try:
@@ -76,7 +80,8 @@ class G400Coordinator(DataUpdateCoordinator):
                 self.state.update(expected=actual, pending=None)
                 await self._save()
             elif actual != self.state["expected"]:
-                self.state.update(auto=False, expected=None, pending=None, sync_key=None)
+                self.state.update(auto=False, expected=None, pending=None, sync_key=None,
+                                  manual_app=True)
                 await self._save()
                 _LOGGER.info("LED schedule changed externally; automatic mode paused")
             elif pending is not None:
@@ -118,7 +123,8 @@ class G400Coordinator(DataUpdateCoordinator):
 
     async def _apply_auto(self, old):
         target = self._astronomical()
-        self.state.update(auto=True, expected=old, pending=target, sync_key=None)
+        self.state.update(auto=True, expected=old, pending=target, sync_key=None,
+                          manual_app=False)
         await self._save()
         value = await self._write_verified(old, target)
         self.state.update(expected=value, pending=None, sync_key=self._sync_key(),
@@ -132,9 +138,24 @@ class G400Coordinator(DataUpdateCoordinator):
         if not device:
             raise AqaraError("Configured G400 not found")
         installed = device.get("firmwareVersion")
-        self._firmware = {"installed": installed, "latest": None}
+        if isinstance(installed, str) and installed.strip():
+            self._firmware["installed"] = installed
+            if self.state["installed_firmware"] != installed:
+                self.state["installed_firmware"] = installed
+                await self._save()
+        # Do not discard the known installed version when an optional field is absent.
         entries = await self._read(self.api.firmware, self.did)
-        self._firmware["latest"] = firmware_latest(installed, entries)
+        self._firmware["latest"] = firmware_latest(self._firmware["installed"], entries)
+        self._firmware["firmware_checked"] = dt_util.utcnow().isoformat()
+        self._firmware["firmware_error"] = (
+            None if self._firmware["latest"] is not None else "ambiguous_firmware_response"
+        )
+
+    def _firmware_failed(self, err):
+        # A failed OTA check is not equivalent to no update; keep installed version.
+        self._firmware["latest"] = None
+        self._firmware["firmware_error"] = str(err)
+        _LOGGER.warning("Firmware check unavailable: %s", err)
 
     async def _refresh_reason(self, count):
         # A separate unverified trait, queried only at startup or when count changes.
@@ -174,17 +195,18 @@ class G400Coordinator(DataUpdateCoordinator):
                 try:
                     await self._refresh_firmware()
                 except AqaraError as err:
-                    self._firmware["latest"] = None
-                    _LOGGER.debug("Firmware check unavailable: %s", err)
+                    self._firmware_failed(err)
             await self._refresh_reason(data["reboot_count"])
             return {**data, **self._firmware,
                     "optional": {key: raw.get(rid) for key, rid in OPTIONAL.items()},
                     "reboot_reason": self._reason if data["reboot_count"] == self._reason_count else None,
-                    "auto": self.state["auto"], "last_sync": self.state["last_sync"]}
+                    "auto": self.state["auto"], "manual_app": self.state["manual_app"],
+                    "last_sync": self.state["last_sync"]}
 
     def _publish_led(self, value):
         self.async_set_updated_data({**self.data, "led": value,
                                      "auto": self.state["auto"],
+                                     "manual_app": self.state["manual_app"],
                                      "last_sync": self.state["last_sync"]})
 
     async def async_set_mode(self, mode):
@@ -195,7 +217,8 @@ class G400Coordinator(DataUpdateCoordinator):
                     actual = await self._apply_auto(current)
                 else:
                     target = manual_value(current, mode)
-                    self.state.update(auto=False, expected=None, pending=None, sync_key=None)
+                    self.state.update(auto=False, expected=None, pending=None, sync_key=None,
+                                      manual_app=(mode == "custom"))
                     await self._save()
                     actual = await self._write_verified(current, target)
             except (AqaraError, ConfigEntryAuthFailed, ValueError) as err:
@@ -225,7 +248,7 @@ class G400Coordinator(DataUpdateCoordinator):
             try:
                 await self._refresh_firmware()
             except (AqaraError, ConfigEntryAuthFailed) as err:
-                self._firmware["latest"] = None
+                self._firmware_failed(err)
                 self.async_set_updated_data({**self.data, **self._firmware})
                 raise HomeAssistantError(str(err)) from err
             self.async_set_updated_data({**self.data, **self._firmware})

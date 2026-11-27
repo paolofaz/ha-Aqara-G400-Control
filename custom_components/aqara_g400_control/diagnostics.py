@@ -7,6 +7,7 @@ async def async_get_config_entry_diagnostics(hass, entry):
     return {"model": "G400", "region": "EU",
             "state": {key: data.get(key) for key in (
                 "led", "rssi", "reboot_count", "installed", "latest",
-                "auto", "last_sync", "optional")},
+                "auto", "manual_app", "last_sync", "optional", "firmware_error",
+                "firmware_checked", "reboot_reason")},
             "offsets": {key: entry.options.get(key, 0)
                         for key in ("sunrise_offset", "sunset_offset")}}
