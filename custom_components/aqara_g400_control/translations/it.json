@@ -31,12 +31,16 @@
     "step": {
       "init": {
         "title": "Programmazione astronomica",
-        "description": "Gli offset negativi anticipano l'evento.",
+        "description": "Gli offset negativi anticipano l'evento. Per il riavvio seleziona esclusivamente il pulsante ONVIF della stessa G400.",
         "data": {
           "sunrise_offset": "Offset alba (minuti)",
-          "sunset_offset": "Offset tramonto (minuti)"
+          "sunset_offset": "Offset tramonto (minuti)",
+          "onvif_restart": "Pulsante di riavvio ONVIF della G400 (facoltativo)"
         }
       }
+    },
+    "error": {
+      "invalid_restart": "Pulsante ONVIF non valido"
     }
   },
   "entity": {
@@ -129,6 +133,9 @@
       },
       "check_firmware": {
         "name": "Controlla aggiornamenti firmware"
+      },
+      "restart": {
+        "name": "Riavvia dispositivo"
       }
     }
   }

@@ -31,12 +31,16 @@
     "step": {
       "init": {
         "title": "Astronomical schedule",
-        "description": "Negative offsets anticipate the event.",
+        "description": "Negative offsets anticipate the event. For reboot, select only the ONVIF reboot button of the same G400.",
         "data": {
           "sunrise_offset": "Sunrise offset (minutes)",
-          "sunset_offset": "Sunset offset (minutes)"
+          "sunset_offset": "Sunset offset (minutes)",
+          "onvif_restart": "G400 ONVIF reboot button (optional)"
         }
       }
+    },
+    "error": {
+      "invalid_restart": "Invalid ONVIF reboot button"
     }
   },
   "entity": {
@@ -129,6 +133,9 @@
       },
       "check_firmware": {
         "name": "Check firmware updates"
+      },
+      "restart": {
+        "name": "Restart device"
       }
     }
   }

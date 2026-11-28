@@ -4,6 +4,8 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
+from homeassistant.helpers import entity_registry as er
+from homeassistant.components.button import ButtonDeviceClass
 from .api import AqaraClient, AqaraError, AqaraAPIError
 from .const import DOMAIN, LOGIN_AUTH_CODES
 
@@ -84,10 +86,26 @@ class G400ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 class G400OptionsFlow(config_entries.OptionsFlowWithReload):
     async def async_step_init(self, user_input=None):
+        registry = er.async_get(self.hass)
+        # Store the ONVIF unique ID, not the entity ID, so renames are safe.
+        choices = {"": "—"}
+        for entity in registry.entities.values():
+            if (entity.platform == "onvif" and entity.domain == "button"
+                    and (entity.device_class or entity.original_device_class) == ButtonDeviceClass.RESTART
+                    and not entity.disabled):
+                choices[entity.unique_id] = entity.name or entity.original_name or entity.entity_id
+                choices[entity.unique_id] += f" ({entity.entity_id})"
+        errors = {}
         if user_input is not None:
-            return self.async_create_entry(title="", data=user_input)
-        return self.async_show_form(step_id="init", data_schema=vol.Schema({
+            if user_input.get("onvif_restart", "") not in choices:
+                errors["onvif_restart"] = "invalid_restart"
+            else:
+                return self.async_create_entry(title="", data=user_input)
+        schema = {
             vol.Required(key, default=self.config_entry.options.get(key, 0)):
                 vol.All(vol.Coerce(int), vol.Range(min=-120, max=120))
             for key in ("sunrise_offset", "sunset_offset")
-        }))
+        }
+        selected = self.config_entry.options.get("onvif_restart", "")
+        schema[vol.Required("onvif_restart", default=selected if selected in choices else "")] = vol.In(choices)
+        return self.async_show_form(step_id="init", data_schema=vol.Schema(schema), errors=errors)

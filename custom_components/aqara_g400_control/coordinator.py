@@ -252,3 +252,8 @@ class G400Coordinator(DataUpdateCoordinator):
                 self.async_set_updated_data({**self.data, **self._firmware})
                 raise HomeAssistantError(str(err)) from err
             self.async_set_updated_data({**self.data, **self._firmware})
+
+    async def async_refresh_after_reboot(self):
+        """Refresh real cloud diagnostics after a manually requested local reboot."""
+        self._reason_due = 0.0
+        await self.async_request_refresh()

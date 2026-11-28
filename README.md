@@ -2,6 +2,8 @@
 
 Home Assistant custom integration for the Aqara G400 wired video doorbell, using the unofficial European Aqara cloud API. Native Apple Home / HomeKit Secure Video and ONVIF remain unchanged. No additional hub, push subscriptions or doorbell-event polling.
 
+**Version 1.0.1 — local ONVIF reboot.** The new restart button delegates to an explicitly selected ONVIF reboot entity. The 1.0.0 LED and diagnostics implementation remains unchanged. The new reboot path has not yet been tested on the maintainer's physical device.
+
 **Version 1.0.0 — first stable release.** Tested on a European Aqara G400 running firmware `4.5.20_0030` and Home Assistant `2026.11.3`. The LED changes were physically confirmed, and astronomical schedule, firmware version, no-update state, RSSI, reboot count and translated reboot reason were verified in Home Assistant. This release promotes the tested beta.3 code without functional changes. Do not rely on this integration for security-critical operation.
 
 ## Installation
@@ -36,6 +38,7 @@ The G400 indicator can remain red continuously when native Apple Home / HomeKit 
 | Firmware | Enabled | Native HA update entity, notification only |
 | Synchronize LED schedule | Enabled | On demand |
 | Check firmware updates | Enabled | On demand |
+| Restart device | Enabled | Local ONVIF reboot; configure target once |
 | Last reboot reason | Disabled | Decoded per Aqara General Diagnostics; raw code in attributes |
 | Night vision, number of rings, outdoor ringtone | Disabled | Read-only |
 | DND schedule enabled, tamper alarm enabled, RTSP enabled | Disabled | Read-only |
@@ -50,6 +53,10 @@ Always allowed disables the suppression schedule (Apple Home can still control t
 
 The physical LED and its colour are not directly measured. Persistence across a G400 restart or internet outage remains unverified.
 
+## Restart device (1.0.1)
+
+Enable RTSP/ONVIF in Aqara Home and add the G400 to Home Assistant's built-in ONVIF integration if not already present. Open Aqara G400 Control → Configure, select the ONVIF **Reboot** button belonging to this exact G400, and save. No credentials are copied and existing LED options are preserved. The new native **Restart device** button sends one local command via Home Assistant; it can also be used in automations. It does not factory-reset the doorbell or change pairing. Video and doorbell availability may be interrupted during reboot. A cloud diagnostic refresh is requested after 60 seconds; cloud-reported reboot count and reason may take longer to update. No automatic reboot retry is performed. Without a selected ONVIF button, pressing Restart displays a configuration error. Other functions do not require ONVIF.
+
 ## Firmware and diagnostics
 
 Installed version is shown separately from update availability. An empty successful firmware-offer response means no update is currently offered to the device; failed or ambiguous responses remain unknown. The last successful check and sanitized check error are exposed on the update-availability binary sensor. Firmware installation remains in Aqara Home.
@@ -62,7 +69,7 @@ One batched read every 60 minutes for LED, RSSI, reboot count and optional setti
 
 ## Known limitations
 
-- G400 remote reboot is not included: the G3 command has not been independently verified for G400. No factory reset or speculative write.
+- Reboot requires a configured local ONVIF reboot entity. The Aqara cloud reboot command remains unverified and is not used. No factory reset or speculative write. Real-device verification of the new integration button remains pending.
 - Optional settings remain read-only until write tests have been completed.
 - The firmware endpoint returned an empty offer list on the tested device. A real update offer is not yet verified.
 - No ring event, volume, video streaming, privacy or recording controls. Keep the existing Apple Home and ONVIF setup.

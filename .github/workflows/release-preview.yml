@@ -1,10 +1,12 @@
-name: Validate and publish 1.0.0
+name: Validate and publish 1.0.1
 
 on:
   push:
     branches: [main]
     paths:
       - ".github/workflows/release-preview.yml"
+      - "custom_components/**"
+      - "tests/**"
 
 permissions:
   contents: read
@@ -23,6 +25,7 @@ jobs:
       - name: Check platform imports in Home Assistant 2026.11.3
         run: |
           docker run --rm --entrypoint python -v "$GITHUB_WORKSPACE:/repo:ro" ghcr.io/home-assistant/home-assistant:2026.11.3 /repo/tools/check_ha_imports.py
+          docker run --rm --entrypoint python -v "$GITHUB_WORKSPACE:/repo:ro" ghcr.io/home-assistant/home-assistant:2026.11.3 /repo/tools/check_restart.py
   release:
     needs: test
     runs-on: ubuntu-latest
@@ -34,8 +37,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
+          if gh release view v1.0.1 >/dev/null 2>&1; then
             echo "Stable release already exists"
           else
-            gh release create v1.0.0 --target "$GITHUB_SHA" --latest --title "1.0.0 — first stable release" --notes "First stable release of Aqara G400 Control, promoting the tested beta.3 implementation. LED scheduling, Wi-Fi and reboot diagnostics, firmware monitoring, Italian/English translations and HACS support. No reconfiguration required. See README and CHANGELOG for verified hardware and limitations."
+            gh release create v1.0.1 --target "$GITHUB_SHA" --latest --title "1.0.1 — local ONVIF restart" --notes "Adds a native Restart device button using the existing ONVIF integration. Select the G400 ONVIF reboot button in integration options. No cloud reboot or factory reset. Existing LED and diagnostics settings are retained. The new reboot path awaits physical verification. See README and CHANGELOG."
           fi

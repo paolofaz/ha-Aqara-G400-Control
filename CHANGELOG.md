@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 — 2026-11-28
+
+- Add a native Restart device button using the existing local ONVIF integration, with explicit target selection in options.
+- Keep LED control, firmware monitoring and hourly polling unchanged; request diagnostic refresh 60 seconds after reboot.
+- No factory reset, automatic reboot retries or unverified Aqara cloud commands. Requires ONVIF setup; real-device verification pending.
+- Update Italian and English translations and stable HACS release metadata.
+
 ## 1.0.0 — 2026-11-27
 
 First stable release, promoting the verified beta.3 implementation without functional changes.

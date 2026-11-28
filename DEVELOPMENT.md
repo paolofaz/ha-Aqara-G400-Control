@@ -48,3 +48,7 @@ Beta.2 installation and LED modes confirmed in HA 2026.11.3; astronomical values
 ## Stable 1.0.0 — 2026-11-27
 
 Beta.3 hardware screenshot confirms Automatic mode, programmed sunrise/sunset, last LED sync, firmware 4.5.20_0030, no offered update, reboot reason code 1 translated as power-on, reboot count 6, RSSI -45 dBm and optional diagnostics disabled. Promote the same implementation to 1.0.0 with release metadata and documentation only. Physical transition at programmed times, persistence through power loss and internet outage, last minute of full-day suppression and a positive OTA offer remain unverified. No remote reboot or speculative writes.
+
+## Stable 1.0.1 — 2026-11-28
+
+Add a native restart button delegating to the explicitly selected Home Assistant ONVIF restart entity (SystemReboot). The G400 exposes this entity as documented in [G400 ONVIF overview](https://indomus.it/componenti/lumi-aqara-videocitofono-g400/). No guessed cloud command is used. Physical verification of this new integration path is pending. A single delayed diagnostic refresh follows each attempt; no automatic retry.
