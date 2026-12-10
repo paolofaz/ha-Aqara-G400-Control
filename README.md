@@ -10,13 +10,21 @@ Home Assistant custom integration for the Aqara G400 wired video doorbell, using
 
 Requires Home Assistant 2026.3 or newer (tested on 2026.11.3), a European Aqara Home account and a G400 already configured in Aqara Home.
 
+### Home Assistant 2026.11 and newer: Marketplace
+
+1. Open **Settings → Marketplace**, select **Add from link**, and enter `https://github.com/paolofaz/ha-Aqara-G400-Control`. If prompted, connect GitHub to add the custom repository.
+2. Open **Aqara G400 Control**, select **Install**, and follow the setup flow.
+
+### Home Assistant 2026.3–2026.10: HACS
+
 1. In HACS, open the three-dot menu → Custom repositories.
 2. Add `https://github.com/paolofaz/ha-Aqara-G400-Control` as an **Integration**.
 3. Find **Aqara G400 Control**, download the latest stable version and restart Home Assistant.
 4. Open Settings → Devices & services → Add integration → **Aqara G400 Control**.
-5. Sign in, then select **Automatic** if you want sunset/sunrise control. No settings are written during initial setup.
 
-Existing beta users can update through HACS without recreating the integration. No YAML or manual file copying is required.
+In either setup flow, sign in, then select **Automatic** if you want sunset/sunrise control. No settings are written during initial setup.
+
+Existing beta users can update through Marketplace or HACS, depending on their Home Assistant version, without recreating the integration. No YAML or manual file copying is required.
 
 Use the email and password of your European Aqara Home account. Home Assistant stores config-entry credentials in its configuration storage; they are not encrypted by this integration. Protect access to the config directory and backups. If your device is accessible through a separate Aqara account with a shared home, prefer that account after verifying that it can read and write the LED setting. Shared-account permissions have not yet been tested. The private login returns a session token, but no verified refresh-token workflow is known. The session is reused while the integration is running; credentials are required for initial login and reauthentication. Do not share diagnostic logs containing credentials; diagnostic exports are allowlisted.
 
